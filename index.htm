@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIRTHDAY</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f2;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h1, h2 {
+            color: hotpink;
+        }
+
+        fieldset {
+            background-color: lightpink;
+            border-radius: 10px;
+            padding: 20px;
+            width: 80%;
+            margin: 20px auto;
+            border: 2px solid deeppink;
+            line-height: 1.6;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+            background-color: white;
+            border: 2px solid pink;
+        }
+
+        th {
+            background-color: hotpink;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            border: 1px solid pink;
+            padding: 10px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ffe6f2;
+        }
+
+        .dresscode {
+            width: 60%;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .dresscode h2 {
+            color: hotpink;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dresscode h2::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: hotpink;
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        .dresscode-box {
+            background-color: #fff0f5;
+            border: 3px solid hotpink;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(255, 105, 180, 0.3);
+            display: inline-block;
+            width: 100%;
+        }
+
+        .dresscode-box p {
+            font-size: 18px;
+            color: #cc0066;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .dresscode img {
+            height: 220px;
+            width: auto;
+            border-radius: 10px;
+            border: 2px solid hotpink;
+            margin: 10px;
+            object-fit: cover;
+        }
+
+        /* 🎁 Surprise Button */
+        .surprise-btn {
+            display: block;
+            margin: 200px auto;
+            background-color: hotpink;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 15px;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255,105,180,0.4);
+            transition: 0.3s;
+        }
+
+        .surprise-btn:hover {
+            background-color: deeppink;
+            transform: scale(1.05);
+        }
+
+        /* 🎊 Hidden invitation content */
+        .content {
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 🎉 Popup box */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background-color: #fff0f5;
+            border: 3px solid hotpink;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 0 15px rgba(255,105,180,0.5);
+            transform: scale(0);
+            animation: pop 0.4s ease forwards;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup-content h2 {
+            color: hotpink;
+            margin-bottom: 10px;
+        }
+
+        .popup-content p {
+            color: #cc0066;
+            font-weight: bold;
+        }
+
+        .popup-content img {
+            width: 100%;
+            border-radius: 15px;
+            border: 2px solid hotpink;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            background-color: hotpink;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+ 
+    <button class="surprise-btn" onclick="openPopup()">CLICK HERE FOR A SURPRISE!</button>
+
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <img src="me.jpg" alt="Birthday Girl">
+            <h2>You’re Finally Invited!</h2>
+            <p>Welcome to Nikke’s 18th Birthday on October 24!</p>
+            <button class="close-btn" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <div id="content" class="content">
+        <h1><b>18th BIRTHDAY OF NIKKE</b></h1>
+
+        <fieldset>
+            <p><b>If you’re surprised why I did this, it’s because I’m taking Bachelor of Science in Computer Science.</b></p>
+            <p>
+                Thank you so much for accepting my invitation card! It truly means a lot to me that you’ll be part of my special day. 
+                I’m so excited to celebrate with you on <b>October 24!</b> Please note that the time might adjust depending on my class schedule.
+                I’ll make sure to update you ahead of time so everything runs smoothly. Once again, thank you for taking the time to come and celebrate this milestone with me. 
+                Your presence will make my birthday even more memorable. See you soon, and let’s create beautiful memories together!
+            </p>
+            <p><b>Bring your swimwear (beachwear, one-piece, two-piece, rash guard, or cover-up)</b></p>
+
+            <b>VENUE CHANGES: ABUHAN HOUSE OF POCHERO (MAMBALING), NEAR CIT | SCROLL DOWN SO YOU CAN SEE THE VENUE </b>
+        </fieldset>
+
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Activity</th>
+                <th>Details</th>
+            </tr>
+            <tr>
+                <td><b>5:30 PM</b></td>
+                <td>Arrival of Guests</td>
+                <td>Picture taking and short introductions</td>
+            </tr>
+            <tr>
+                <td><b>6:30 PM</b></td>
+                <td>Opening Program</td>
+                <td>Prayer, welcome remarks, emcee message, and parents’ speech</td>
+            </tr>
+            <tr>
+                <td><b>7:00 - 7:30 PM</b></td>
+                <td>18 Roses & 18 Candles/Treasures</td>
+                <td>Dance with male participants, followed by candle messages from female participants</td>
+            </tr>
+            <tr>
+                <td><b>8:00 PM</b></td>
+                <td>Dinner Time</td>
+                <td>Buffet and sharing moments with guests</td>
+            </tr>
+            <tr>
+                <td><b>After Dinner</b></td>
+                <td>Party Time</td>
+                <td>Dancing, singing, games, and having fun (with drinks!), swim</td>
+            </tr>
+        </table>
+
+        <div class="dresscode">
+            <h2>Dress Code</h2>
+            <div class="dresscode-box">
+                <p> Girls: Please wear a dress <br> Men: Casual attire</p>
+                <div>
+                    <img src="girls.jpg" alt="Girls Dress Example">
+                    <img src="boys.jpg" alt="Men Casual Example">
+                </div>
+            </div>
+        </div>
+
+        <!-- 🎯 Venue Map - Focused Zoom and at the Bottom -->
+        <h2 style="color: hotpink;">📍 Venue Map</h2>
+        <div style="display: flex; justify-content: center; margin: 30px;">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!4v1739709300000!6m8!1m7!1sCAoSLEFGMVFpcE5hVnNiNVVpbzdKMzB5Y3hDNjdtRE5abW9yZ3JUVTF2VFBaSjFw!2m2!1d10.292861!2d123.879648!3f0!4f0!5f0.7820865974627469" 
+                width="600" 
+                height="400" 
+                style="border:3px solid hotpink; border-radius:15px;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        function openPopup() {
+            document.getElementById('popup').style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.querySelector('.surprise-btn').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
